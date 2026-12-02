@@ -1,0 +1,10 @@
+allowBuilds:
+  '@matrix-org/matrix-sdk-crypto-nodejs': true
+  core-js: true
+  cpu-features: true
+  node-purple@https://codeload.github.com/matrix-org/node-purple/tar.gz/f5f5005501a95ac1e61da69298782b08a130946a: true
+  protobufjs: true
+  ssh2: true
+
+overrides:
+  ip-address: "^10.3.1"
