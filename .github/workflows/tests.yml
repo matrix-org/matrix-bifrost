@@ -18,17 +18,27 @@ permissions:
 jobs:
   lint:
    runs-on: ubuntu-latest
+   strategy:
+     matrix:
+       node_version: [ 24, 26 ]
    steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+      with:
+        runtime: node@${{ matrix.node_version }}
     - run: pnpm lint
     - run: pnpm fmt
 
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node_version: [ 24, 26 ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+        with:
+          runtime: node@${{ matrix.node_version }}
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
         with:
           toolchain: stable
@@ -36,9 +46,14 @@ jobs:
 
   e2e-test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node_version: [ 24, 26 ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+        with:
+          runtime: node@${{ matrix.node_version }}
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
         with:
           toolchain: stable
