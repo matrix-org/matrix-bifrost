@@ -1,5 +1,5 @@
 # Build node-purple, which needs Debian for Python
-FROM node:24-trixie@sha256:016f604a11c4c725f0a4c62e29ff11adab153d297bf97046c9bf2ddb9f1011d3 AS builder
+FROM node:24-trixie@sha256:2d5b3bbabeb66d5e7085875cd770003ce5f8cb1fec00843ed6f48546a22cdc85 AS builder
 
 WORKDIR /build
 COPY /package.json ./package.json
@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y libpurple0t64 l
 RUN yarn install --frozen-lockfile --check-files
 
 # Production dependencies and compiled app, shared by all variants
-FROM node:24-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea AS deps
+FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS deps
 
 WORKDIR /app
 COPY package.json /app/package.json
@@ -29,7 +29,7 @@ COPY --from=builder /build/lib /app/lib
 COPY /config/config.schema.yaml /app/config/config.schema.yaml
 
 # Variant with libpurple, for the node-purple backend. Build with `--target purple`.
-FROM node:24-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea AS purple
+FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS purple
 
 # Update the bundled npm, to ensure latest.
 RUN npm install -g npm@12.2.0 && npm cache clean --force
@@ -58,7 +58,7 @@ ENTRYPOINT [ "node", \
 ]
 
 # Default variant with a busybox shell, for debugging. Build with `--target debug`.
-FROM gcr.io/distroless/nodejs24-debian13:debug@sha256:0b53969943b26ddc7044e2b5a1ddcf1685257559fa9f888dee579b9b4dc14057 AS debug
+FROM gcr.io/distroless/nodejs24-debian13:debug@sha256:3d69d0ad69e371fe5be0e356f5e831b9ccb18e4312bcb8545c99e75ea5950a32 AS debug
 
 # Make `node` available from the shell.
 ENV PATH="/nodejs/bin:${PATH}"
@@ -78,7 +78,7 @@ ENTRYPOINT [ "/nodejs/bin/node", \
 ]
 
 # Default variant, for the xmpp-js backend. Distroless, so there is no shell or package manager.
-FROM gcr.io/distroless/nodejs24-debian13@sha256:206cfbab1a64af20b63645150e3aa61b7babc17869e0254914947732963d6f07
+FROM gcr.io/distroless/nodejs24-debian13@sha256:235cae47d37e0ba4ab70a723ed0bfd4f619c04d16d4226371d5d0c71a52f9211
 
 WORKDIR /app
 
