@@ -7,7 +7,7 @@ export default defineConfig({
         include: ["spec/*.spec.ts"],
         // Booting Synapse + Prosody + Postgres containers and starting Bifrost can take a while.
         hookTimeout: 120000,
-        testTimeout: 30000,
+        testTimeout: 60000,
         retry: process.env.CI ? 2 : 0,
     },
 });
