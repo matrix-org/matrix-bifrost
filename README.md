@@ -50,15 +50,15 @@ which include a busybox shell at `/busybox/sh`.
 
 ### Dependencies
 
-Simply run `yarn install` as normal. Dependencies for `node-purple` can in it's [README](https://github.com/matrix-org/node-purple#node-purple)
+Simply run `pnpm install` as normal. Dependencies for `node-purple` can in its [README](https://github.com/matrix-org/node-purple#node-purple)
 
 ### Installing & Configuring
 
 **NOTE: You must carefully read the config.sample.yaml and use the bits appropriate for you. Do NOT copy and paste it verbatim as it won't work.**
 
 ```shell
-yarn install # Install dependencies
-yarn build # Build files
+pnpm install # Install dependencies
+pnpm build # Build files
 cp config.sample.yaml config.yaml
 # ... Set the domain name, homeserver url, and then review the rest of the config
 sed -i  "s/domain: \"localhost\"/domain: \"$YOUR_MATRIX_DOMAIN\"/g" config.yaml
@@ -67,7 +67,7 @@ sed -i  "s/domain: \"localhost\"/domain: \"$YOUR_MATRIX_DOMAIN\"/g" config.yaml
 You must also generate a registration file:
 
 ```shell
-yarn genreg -- -u http://localhost:9555 # Set listener url here.
+pnpm genreg -- -u http://localhost:9555 # Set listener url here.
 ```
 
 This file should be accessible by your **homeserver**, which will use this file to get the correct url and tokens to push events to.
@@ -102,7 +102,7 @@ The `start.sh` script will auto preload the build libpurple library and offers a
 If you are not using the `node-purple` backend, you can just start the service with:
 
 ```shell
-yarn start -- -p 9555
+pnpm start -- -p 9555
 ```
 
 ## Help
@@ -124,4 +124,4 @@ The `node-purple` rewrite is still not quite bugfree and we are working hard to 
 if certain purple plugins cause more crashes, or if anything in particular lead up to it.
 ## Testing
 
-Running the tests is as simple as doing `yarn test`
+Running the tests is as simple as doing `pnpm test`

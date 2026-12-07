@@ -7,7 +7,7 @@
   },
   "main": "lib/Program.js",
   "scripts": {
-    "prepare": "npm run build",
+    "prepare": "pnpm build",
     "build": "tsc",
     "lint": "oxlint src spec test",
     "lint:fix": "oxlint --fix src spec test",
@@ -67,7 +67,16 @@
   "optionalDependencies": {
     "node-purple": "git+https://github.com/matrix-org/node-purple#f5f5005501a95ac1e61da69298782b08a130946a"
   },
-  "resolutions": {
-    "ip-address": "^10.3.1"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24.0.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.25.1",
+      "onFail": "download"
+    }
   }
 }
