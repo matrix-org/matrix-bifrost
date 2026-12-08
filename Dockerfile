@@ -65,7 +65,7 @@ ENTRYPOINT [ "node", \
 ]
 
 # Default variant with a busybox shell, for debugging. Build with `--target debug`.
-FROM gcr.io/distroless/nodejs24-debian13:debug@sha256:3d69d0ad69e371fe5be0e356f5e831b9ccb18e4312bcb8545c99e75ea5950a32 AS debug
+FROM gcr.io/distroless/nodejs24-debian13:debug@sha256:bdfa22d42b89700d676759b13b15fce9b0c1df823684fcf2badf26aebfa0a4c4 AS debug
 
 # Make `node` available from the shell.
 ENV PATH="/nodejs/bin:${PATH}"
@@ -85,7 +85,7 @@ ENTRYPOINT [ "/nodejs/bin/node", \
 ]
 
 # Default variant, for the xmpp-js backend. Distroless, so there is no shell or package manager.
-FROM gcr.io/distroless/nodejs24-debian13@sha256:235cae47d37e0ba4ab70a723ed0bfd4f619c04d16d4226371d5d0c71a52f9211
+FROM gcr.io/distroless/nodejs24-debian13@sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413
 
 WORKDIR /app
 
