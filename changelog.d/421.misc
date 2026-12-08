@@ -1,0 +1,1 @@
+Run the `docker-latest` CI job on the same PRs that trigger test jobs, so that Docker builds get tested for PR branches before they're merged. This should cause `docker-latest` to be run for PR branches from forks.
