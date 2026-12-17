@@ -1,3 +1,13 @@
+# 3.0.1 (2026-12-17)
+
+## Internal Changes
+
+- Update the base images and dependencies to address the following CVEs: `CVE-2026-90711`, `CVE-2026-111181`, `CVE-2026-93749`, `CVE-2026-109383`, `CVE-2026-109829`, `CVE-2026-109869`, `CVE-2026-87018`, `CVE-2026-124851`, `CVE-2026-85091`, `CVE-2021-23807`, `CVE-2026-110816`, `CVE-2026-111997`, `CVE-2026-113650`, `CVE-2026-17495`, `CVE-2026-107494` and `CVE-2026-124709`. ([\#418](https://github.com/matrix-org/matrix-bifrost/issues/418))
+- Migrate package manager from Yarn 1.x to pnpm 12. ([\#419](https://github.com/matrix-org/matrix-bifrost/issues/419))
+- Increase the default timeout for e2e tests, to aid CI. ([\#420](https://github.com/matrix-org/matrix-bifrost/issues/420))
+- Run the `docker-latest` CI job on the same PRs that trigger test jobs, so that Docker builds get tested for PR branches before they're merged. This should cause `docker-latest` to be run for PR branches from forks. ([\#421](https://github.com/matrix-org/matrix-bifrost/issues/421))
+
+
 # 3.0.0 (2026-10-26)
 
 ## Features
