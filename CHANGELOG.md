@@ -1,3 +1,10 @@
+# 3.0.2 (2026-12-21)
+
+## Internal Changes
+
+- Update base debian images to fix `CVE-2026-136270` (HIGH) and other glibc CVEs: `CVE-2026-84243`, `CVE-2026-115819`, `CVE-2026-121757`, `CVE-2026-121758`, `CVE-2026-124024`, `CVE-2026-100290` and `CVE-2026-126765`. ([\#422](https://github.com/matrix-org/matrix-bifrost/issues/422))
+
+
 # 3.0.1 (2026-12-17)
 
 ## Internal Changes

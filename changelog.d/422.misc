@@ -1,1 +1,0 @@
-Update base debian images to fix `CVE-2026-136270` (HIGH) and other glibc CVEs: `CVE-2026-84243`, `CVE-2026-115819`, `CVE-2026-121757`, `CVE-2026-121758`, `CVE-2026-124024`, `CVE-2026-100290` and `CVE-2026-126765`.
