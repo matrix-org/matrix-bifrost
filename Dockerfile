@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y libpurple0t64 l
 RUN pnpm install --frozen-lockfile
 
 # Production dependencies and compiled app, shared by all variants
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS deps
+FROM node:24-trixie-slim@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5 AS deps
 
 WORKDIR /app
 COPY package.json /app/package.json
@@ -26,7 +26,7 @@ COPY pnpm-lock.yaml /app/pnpm-lock.yaml
 COPY pnpm-workspace.yaml /app/pnpm-workspace.yaml
 
 # Install pnpm (https://pnpm.io/docker#adding-pnpm-to-your-own-image)
-COPY --from=ghcr.io/pnpm/pnpm@sha256:8a5af8c53326884c96ba3a339db7df8e8f80da63e2fb5518100924b73129a9ff /opt/pnpm /opt/pnpm
+COPY --from=ghcr.io/pnpm/pnpm@sha256:3124aecab7198bf53e203bad0cb9bb21e07840bffaad6482737bc7ec28c4a448 /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 # Don't install devDependencies, or optionals.
@@ -39,7 +39,7 @@ COPY --from=builder /build/lib /app/lib
 COPY /config/config.schema.yaml /app/config/config.schema.yaml
 
 # Variant with libpurple, for the node-purple backend. Build with `--target purple`.
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS purple
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS purple
 
 WORKDIR /app
 
@@ -65,7 +65,7 @@ ENTRYPOINT [ "node", \
 ]
 
 # Default variant with a busybox shell, for debugging. Build with `--target debug`.
-FROM gcr.io/distroless/nodejs24-debian13:debug@sha256:bdfa22d42b89700d676759b13b15fce9b0c1df823684fcf2badf26aebfa0a4c4 AS debug
+FROM gcr.io/distroless/nodejs24-debian13:debug@sha256:c5fa9d53f5d51fc09eb83150cd4469c67b5e60f8512064035f1bc18191d88447 AS debug
 
 # Make `node` available from the shell.
 ENV PATH="/nodejs/bin:${PATH}"
@@ -85,7 +85,7 @@ ENTRYPOINT [ "/nodejs/bin/node", \
 ]
 
 # Default variant, for the xmpp-js backend. Distroless, so there is no shell or package manager.
-FROM gcr.io/distroless/nodejs24-debian13@sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413
+FROM gcr.io/distroless/nodejs24-debian13@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
 
 WORKDIR /app
 
