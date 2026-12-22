@@ -1,3 +1,6 @@
+# PNPM source
+FROM ghcr.io/pnpm/pnpm@sha256:3124aecab7198bf53e203bad0cb9bb21e07840bffaad6482737bc7ec28c4a448 AS pnpm
+
 # Build node-purple, which needs Debian for Python
 FROM node:24-trixie@sha256:2d5b3bbabeb66d5e7085875cd770003ce5f8cb1fec00843ed6f48546a22cdc85 AS builder
 
@@ -9,7 +12,7 @@ COPY /src ./src
 COPY /tsconfig.json ./tsconfig.json
 
 # Install pnpm (https://pnpm.io/docker#adding-pnpm-to-your-own-image)
-COPY --from=ghcr.io/pnpm/pnpm@sha256:8a5af8c53326884c96ba3a339db7df8e8f80da63e2fb5518100924b73129a9ff /opt/pnpm /opt/pnpm
+COPY --from=pnpm /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 # node-purple dependencies
@@ -26,7 +29,7 @@ COPY pnpm-lock.yaml /app/pnpm-lock.yaml
 COPY pnpm-workspace.yaml /app/pnpm-workspace.yaml
 
 # Install pnpm (https://pnpm.io/docker#adding-pnpm-to-your-own-image)
-COPY --from=ghcr.io/pnpm/pnpm@sha256:3124aecab7198bf53e203bad0cb9bb21e07840bffaad6482737bc7ec28c4a448 /opt/pnpm /opt/pnpm
+COPY --from=pnpm /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 # Don't install devDependencies, or optionals.
